@@ -1,0 +1,1 @@
+<?= implode("\n", get_headers('https://ya.ru')) ?>
