@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  #calc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 220px; margin: 20px auto; }
+  button { padding: 10px; font-size: 16px; }
+  #display { grid-column: span 4; padding: 10px; font-size: 18px; text-align: right; background: #eee; }
+  #result { grid-column: span 4; padding: 10px; font-size: 18px; text-align: right; color: #0a0; }
+</style>
+</head>
+<body>
+<div id="calc">
+  <input id="display">
+  <div id="result"></div>
+  <button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="/">/</button>
+  <button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="*">*</button>
+  <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="-">-</button>
+  <button data-v="0">0</button><button data-v="(">(</button><button data-v=")">)</button><button data-v="+">+</button>
+  <button id="clear">C</button>
+  <button id="eval" style="grid-column: span 3;">=</button>
+</div>
+<script>
+const display = document.getElementById('display');
+const resultDiv = document.getElementById('result');
+let expr = '';
+
+document.querySelectorAll('button[data-v]').forEach(btn => {
+  btn.onclick = () => { expr = display.value; expr += btn.dataset.v; display.value = expr; };
+});
+document.getElementById('clear').onclick = () => { expr = ''; display.value = ''; resultDiv.textContent = ''; };
+
+document.getElementById('eval').onclick = async () => {
+  if (!expr) return;
+  const res = await fetch('calc.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: `expr=${encodeURIComponent(expr)}`
+  });
+  const data = await res.json();
+  resultDiv.textContent = data.error ? `Ошибка: ${data.error}` : data.result;
+};
+display.focus()
+</script>
+</body>
+</html>
