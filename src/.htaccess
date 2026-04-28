@@ -1,0 +1,9 @@
+RewriteEngine On
+
+RewriteCond %{REQUEST_URI} ^/index\.php$ [NC]
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_URI} \.css$ [NC]
+RewriteRule ^ - [L]
+
+RewriteRule \.php$ - [R=404,L]

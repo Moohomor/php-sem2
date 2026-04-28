@@ -1,7 +1,30 @@
 services:
   web:
-    image: php:8.5-apache
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
     ports:
       - "8080:80"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: contacts_db
+      DB_USER: contacts_user
+      DB_PASSWORD: contacts_password
     volumes:
       - ./src:/var/www/html
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: contacts_db
+      POSTGRES_USER: contacts_user
+      POSTGRES_PASSWORD: contacts_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  postgres_data:
