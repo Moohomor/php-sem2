@@ -5,3 +5,5 @@ services:
       - "8080:80"
     volumes:
       - ./src:/var/www/html
+    command: >
+      bash -c "a2enmod rewrite && apache2-foreground"
