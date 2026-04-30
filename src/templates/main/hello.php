@@ -1,4 +1,7 @@
-<?php include __DIR__ . '/../header.php'; ?>
+<?php
+$title = 'Страница приветствия';
+include __DIR__ . '/../header.php';
+?>
 
 Привет, <?= $name ?>!!!
 

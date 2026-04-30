@@ -1,4 +1,7 @@
-<?php include __DIR__ . '/../header.php'; ?>
+<?php
+$title = 'Прощание';
+include __DIR__ . '/../header.php';
+?>
 
 Пока, <?= $name ?>
 

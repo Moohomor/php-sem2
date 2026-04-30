@@ -6,7 +6,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Мой блог</title>
+    <title><?= $title ?? 'Мой блог' ?></title>
 
     <link rel="stylesheet" href="/styles/styles.css">
 
