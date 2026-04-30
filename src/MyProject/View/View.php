@@ -24,9 +24,11 @@ class View
 
  
 
-    public function renderHtml(string $templateName, array $vars = [])
+    public function renderHtml(string $templateName, array $vars = [], int $code = 200)
 
     {
+
+        http_response_code($code);
 
         extract($vars);
 
@@ -37,4 +39,3 @@ class View
     }
 
 }
-
