@@ -2,24 +2,15 @@
 
 namespace MyProject\Models\Articles;
 
-class Article
+use MyProject\Models\ActiveRecordEntity;
+use MyProject\Models\Users\User;
+
+class Article extends ActiveRecordEntity
 {
-    private $id;
-    private $name;
-    private $text;
-    private $authorId;
-    private $createdAt;
-
-    public function __set($name, $value)
-    {
-        $camelCaseName = $this->underscoreToCamelCase($name);
-        $this->$camelCaseName = $value;
-    }
-
-    public function getId(): int
-    {
-        return $this->id;
-    }
+    protected $name;
+    protected $text;
+    protected $authorId;
+    protected $createdAt;
 
     public function getName(): string
     {
@@ -31,13 +22,28 @@ class Article
         return $this->text;
     }
 
-    public function getAuthorId(): int
+    public function setName(string $name): void
     {
-        return $this->authorId;
+        $this->name = $name;
     }
 
-    private function underscoreToCamelCase(string $source): string
+    public function setText(string $text): void
     {
-        return lcfirst(str_replace('_', '', ucwords($source, '_')));
+        $this->text = $text;
+    }
+
+    public function getAuthor(): ?User
+    {
+        return User::getById($this->authorId);
+    }
+
+    public function setAuthor(User $author): void
+    {
+        $this->authorId = $author->getId();
+    }
+
+    protected static function getTableName(): string
+    {
+        return 'articles';
     }
 }

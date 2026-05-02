@@ -4,10 +4,12 @@ namespace MyProject\Services;
 
 class Db
 {
+    private static $instance;
+
     /** @var \PDO */
     private $pdo;
 
-    public function __construct()
+    private function __construct()
     {
         $dbOptions = (require __DIR__ . '/../../settings.php')['db'];
 
@@ -28,6 +30,15 @@ class Db
         $this->pdo->exec('SET NAMES UTF8');
     }
 
+    public static function getInstance(): self
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
+
     public function query(string $sql, array $params = [], string $className = 'stdClass'): ?array
     {
         $sth = $this->pdo->prepare($sql);
@@ -38,6 +49,11 @@ class Db
         }
 
         return $sth->fetchAll(\PDO::FETCH_CLASS, $className);
+    }
+
+    public function getLastInsertId(): int
+    {
+        return (int) $this->pdo->lastInsertId();
     }
 
     private function createDemoData(): void
