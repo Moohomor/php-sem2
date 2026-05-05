@@ -16,3 +16,4 @@ class Cat {
         return $this->color;
     }
 }
+echo new Cat('Joe', 'black')->sayHello();
